@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Nova TopUp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ============ TOP BAR ============ -->
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <div class="burger" onclick="UI.openSidebar()">☰</div>
+      <div class="brand" onclick="UI.go('home')" style="cursor:pointer;">
+        <div class="brand-mark" id="brandMark">N</div>
+        <div class="brand-name" id="brandName">NOVA<span>TOPUP</span></div>
+      </div>
+    </div>
+    <div class="topbar-right" id="topbarRight">
+      <button class="btn btn-primary btn-sm" onclick="UI.go('login')">Login</button>
+    </div>
+  </div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main" id="mainArea">
+
+    <!-- ---------- HOME ---------- -->
+    <section class="view active" id="view-home">
+      <div id="bannerSlot"></div>
+      <div class="sec-title" id="topup">Top Up</div>
+      <div class="grid" id="prodGrid"><div class="spinner"></div></div>
+      <div class="sec-title" id="recentTitle" style="display:none;">Recent Orders</div>
+      <div class="card" id="recentOrders" style="padding:0; overflow:hidden; display:none;"></div>
+    </section>
+
+    <!-- ---------- TUTORIAL ---------- -->
+    <section class="view" id="view-tutorial">
+      <div class="page-head"><h1>Tutorial</h1></div>
+      <div class="card">
+        <p style="font-size:13.5px; color:var(--text-muted); line-height:1.9;">
+          <b style="color:var(--text)">01.</b> Pick a product from Top Up.<br>
+          <b style="color:var(--text)">02.</b> Choose a package and enter your in-game ID.<br>
+          <b style="color:var(--text)">03.</b> Select Wallet Pay, bKash, Nagad or Rocket.<br>
+          <b style="color:var(--text)">04.</b> Confirm — your order is queued, and delivered once verified.
+        </p>
+      </div>
+    </section>
+
+    <!-- ---------- CONTACT ---------- -->
+    <section class="view" id="view-contact">
+      <div class="page-head"><h1>Contact Us</h1></div>
+      <div class="card" style="padding:0; overflow:hidden;" id="contactCard"></div>
+    </section>
+
+    <!-- ---------- LOGIN ---------- -->
+    <section class="view" id="view-login">
+      <div class="card" style="margin-top:26px;">
+        <h1 style="font-family:var(--font-display); font-size:22px; font-weight:800; margin-bottom:20px;">Login</h1>
+        <button class="google-btn" onclick="Auth.googleLogin()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.6 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.5 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.9 19 13 24 13c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.6 6.5 29.6 4 24 4c-7.7 0-14.3 4.4-17.7 10.7z"/><path fill="#4CAF50" d="M24 44c5.5 0 10.4-2.1 14.1-5.6l-6.5-5.5C29.6 34.7 27 35.6 24 35.6c-5.3 0-9.7-3.4-11.3-8.1l-6.6 5.1C9.6 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.2 5.6l6.5 5.5C39.9 36.9 44 31 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
+          Continue with Google
+        </button>
+        <div class="divider">Or sign in with credentials</div>
+        <form id="loginForm">
+          <div class="field"><label>Email</label><input type="email" id="loginEmail" required></div>
+          <div class="field"><label>Password</label><input type="password" id="loginPassword" required></div>
+          <button class="btn btn-primary btn-block" type="submit">Login</button>
+        </form>
+        <p style="text-align:center; font-size:12.5px; color:var(--text-muted); margin-top:16px;">
+          No account? <a href="#" onclick="UI.go('register'); return false;" style="color:var(--primary); font-weight:700;">Create one</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ---------- REGISTER ---------- -->
+    <section class="view" id="view-register">
+      <div class="card" style="margin-top:26px;">
+        <h1 style="font-family:var(--font-display); font-size:22px; font-weight:800; margin-bottom:20px;">Create Account</h1>
+        <form id="registerForm">
+          <div class="field"><label>Full Name</label><input type="text" id="regName" required></div>
+          <div class="field"><label>Email</label><input type="email" id="regEmail" required></div>
+          <div class="field"><label>Password (6+ characters)</label><input type="password" id="regPassword" minlength="6" required></div>
+          <button class="btn btn-primary btn-block" type="submit">Create Account</button>
+        </form>
+        <p style="text-align:center; font-size:12.5px; color:var(--text-muted); margin-top:16px;">
+          Already have an account? <a href="#" onclick="UI.go('login'); return false;" style="color:var(--primary); font-weight:700;">Login</a>
+        </p>
+      </div>
+    </section>
+
+    <!-- ---------- MY ORDERS ---------- -->
+    <section class="view" id="view-orders">
+      <div class="page-head"><h1>📋 My Orders</h1></div>
+      <div id="ordersList"><div class="spinner"></div></div>
+    </section>
+
+    <!-- ---------- MY CODES ---------- -->
+    <section class="view" id="view-codes">
+      <div class="page-head"><h1>🎫 My Codes</h1></div>
+      <div class="card">
+        <form id="redeemForm" style="display:flex; gap:8px;">
+          <input type="text" id="redeemInput" placeholder="Enter redeem code" required style="flex:1; background:var(--surface-2); border:1.5px solid var(--border); border-radius:11px; padding:12px; font-family:var(--font-mono); text-transform:uppercase;">
+          <button class="btn btn-primary" type="submit">Redeem</button>
+        </form>
+      </div>
+      <div id="codesList"></div>
+    </section>
+
+    <!-- ---------- ADD MONEY ---------- -->
+    <section class="view" id="view-addmoney">
+      <div class="page-head"><h1>Add Money</h1></div>
+      <div class="card">
+        <form id="addMoneyForm">
+          <div class="field"><label>Enter the amount</label><input type="number" id="amountInput" min="1" required></div>
+          <div class="sec-title" style="margin:0 0 12px;">Select Payment Method</div>
+          <div class="pay-grid" id="topupPayGrid" style="padding:0; margin-bottom:16px;"></div>
+          <div class="card" id="methodDetailBox" style="background:var(--surface-2); box-shadow:none; display:none;">
+            <div style="font-size:12.5px; color:var(--text-muted); margin-bottom:6px;">Send money to:</div>
+            <div id="methodNumber" style="font-family:var(--font-mono); font-size:18px; font-weight:800; color:var(--primary);"></div>
+            <div id="methodInstr" style="font-size:12px; color:var(--text-muted); margin-top:8px; line-height:1.6;"></div>
+          </div>
+          <div class="field" id="txnField" style="display:none;">
+            <label>Transaction ID</label>
+            <input type="text" id="txnInput" placeholder="Paste the transaction ID here">
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Submit for Verification</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ---------- PRODUCT DETAIL ---------- -->
+    <section class="view" id="view-product">
+      <div class="card" style="display:flex; align-items:center; gap:14px;">
+        <div id="pdThumb" style="width:56px;height:56px;border-radius:16px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;"></div>
+        <div>
+          <h2 id="pdTitle" style="font-family:var(--font-display); font-size:17px;"></h2>
+          <div style="font-size:11.5px; color:var(--secondary); font-weight:700; margin-top:4px;" id="pdDelivery"></div>
+        </div>
+      </div>
+      <p id="pdDesc" style="padding:0 16px; font-size:12.5px; color:var(--text-muted); margin:-6px 0 6px;"></p>
+
+      <form id="orderForm">
+        <div class="sec-title">1. Select Recharge</div>
+        <div class="pack-grid" id="packGrid"></div>
+
+        <div class="sec-title">2. Account Info</div>
+        <div class="field section-pad" style="padding-top:0;">
+          <label>Player ID</label>
+          <input type="text" id="playerIdInput" placeholder="Enter your Player ID" required>
+        </div>
+
+        <div class="sec-title">3. Payment Method</div>
+        <div class="pay-grid" id="productPayGrid"></div>
+        <div class="field section-pad" id="orderTxnField" style="display:none;">
+          <label>Transaction ID (from your payment app)</label>
+          <input type="text" id="orderTxnInput" placeholder="e.g. 8N7QK2XYZ">
+        </div>
+
+        <div class="card" id="walletBalanceNote" style="font-size:12.5px; color:var(--text-muted);"></div>
+        <div class="section-pad" style="padding-top:0;">
+          <button type="submit" class="btn btn-primary btn-block" id="buyBtn">Buy Now</button>
+        </div>
+      </form>
+
+      <div class="card">
+        <b style="font-family:var(--font-display); font-size:15px;">📖 Rules &amp; Conditions</b>
+        <ul style="margin-top:12px; padding-left:0; list-style:none; font-size:12.5px; color:var(--text-muted); line-height:1.7;">
+          <li>• Top-ups are delivered only via a valid Player ID for the matching server.</li>
+          <li>• Wrong Player ID entries are not our responsibility.</li>
+          <li>• Manual payments are verified by our team before your order completes.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ---------- MY ACCOUNT ---------- -->
+    <section class="view" id="view-account">
+      <div id="accountContent"><div class="spinner"></div></div>
+    </section>
+
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <div class="footer" id="siteFooter">
+    <h4>Stay Connected</h4>
+    <p id="footerText"></p>
+    <div class="soc-row">
+      <a href="#" id="socFb" target="_blank">📘</a>
+      <a href="#" id="socIg" target="_blank">📸</a>
+      <a href="#" id="socYt" target="_blank">▶️</a>
+      <a href="#" id="socMail">✉️</a>
+    </div>
+    <h4>Support Center</h4>
+    <div class="card" style="margin:0 0 18px; display:flex; align-items:center; gap:12px;">
+      <div style="width:36px;height:36px;border-radius:11px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;">✈️</div>
+      <div><b style="font-size:13px;" id="helplineText">Help Line</b><br><span style="font-size:11.5px; color:var(--text-muted);">Telegram support</span></div>
+    </div>
+    <div class="copyright" id="copyrightText"></div>
+  </div>
+
+  <!-- ============ BOTTOM NAV ============ -->
+  <div class="bottomnav" id="bottomnav"></div>
+
+  <!-- ============ SIDEBAR ============ -->
+  <div class="sidebar-backdrop" id="sbBackdrop" onclick="UI.closeSidebar()"></div>
+  <div class="sidebar" id="sidebar">
+    <div class="sb-close" onclick="UI.closeSidebar()">✕</div>
+    <div class="sb-profile">
+      <div class="ava" id="sbAva">N</div>
+      <div><b id="sbName">Guest</b><br><span id="sbSub" style="font-size:11.5px; color:var(--text-muted);">Not logged in</span></div>
+    </div>
+    <div id="sbNav"></div>
+    <div class="sb-foot">Nova TopUp · Firebase Edition</div>
+  </div>
+
+  <!-- ============ NOTICE MODAL ============ -->
+  <div class="modal-backdrop" id="noticeModal">
+    <div class="modal-sheet">
+      <span class="badge badge-bad" style="margin-bottom:12px;" id="noticeTitle">📢 NOTICE</span>
+      <p id="noticeBody" style="font-size:13.5px; color:var(--text-muted); line-height:1.7; margin-bottom:18px;"></p>
+      <button class="btn btn-primary btn-block" onclick="document.getElementById('noticeModal').classList.remove('show')">Close</button>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast"></div>
+
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
